@@ -445,6 +445,24 @@ a.chr:hover .qr{transform:scale(1.9) translateX(-10px);box-shadow:0 10px 26px rg
 
 nav.tabs .wrap{scrollbar-width:none}
 nav.tabs .wrap::-webkit-scrollbar{display:none}
+
+.promo{border:0;background:linear-gradient(160deg,#F7943A 0%,#F47B20 38%,#D9550F 100%);color:#fff;box-shadow:0 14px 30px rgba(244,123,32,.35);position:relative}
+.promo::before{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12)}
+.promo::after{content:"";position:absolute;left:-30px;bottom:60px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.08)}
+.pr-top{position:relative;padding:18px 18px 8px;text-align:center}
+.pr-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#0B1F3A;color:#F7B072;border-radius:999px;padding:4px 10px}
+.pr-top h2{margin:10px 0 4px;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.pr-top h2 em{font-style:normal;font-size:24px;color:#FFF3C4}
+.pr-top p{margin:0;font-size:12.5px;line-height:1.45;color:#FFEBD9}
+.pr-qr{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px 14px}
+.pq{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:7px 6px 8px;text-decoration:none;box-shadow:0 6px 14px rgba(120,40,0,.25);transition:transform .15s}
+.pq:hover{transform:translateY(-3px)}
+.pq img{width:100%;max-width:74px;aspect-ratio:1;display:block}
+.pq span{font-size:11.5px;font-weight:800;color:#fff;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pq.fb span{background:#1877F2}.pq.tt span{background:#111}.pq.yt span{background:#CC0000}
+.pr-foot{position:relative;background:#0B1F3A;padding:10px 14px;text-align:center;display:flex;flex-direction:column;gap:3px}
+.pr-foot b{font-size:12px;color:#F7B072;font-weight:700}
+.pr-new{font-size:11.5px;color:#B8C6DC}
 </style>
 </head>
 <body>
@@ -500,15 +518,18 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
 </div></section>
 <div id="view"></div></div>
 <aside class="side" aria-label="Thông tin bổ trợ">
-  <section class="widget" id="kenh" aria-labelledby="kenhTitle">
-    <div class="w-head"><h2 id="kenhTitle">Kênh Tây Phương – Pháp luật số</h2><p>Video pháp luật ngắn, dễ hiểu. Bấm vào kênh hoặc quét mã QR để theo dõi.</p></div>
-    <div class="w-ch">
-      <a class="chr fb" href="https://www.facebook.com/profile.php?id=61595588632275" target="_blank" rel="noopener"><span class="ci">f</span><span class="ct"><b>Facebook</b><small>Video, bản tin pháp luật</small><i>Theo dõi →</i></span><span class="qr"><img src="img/qr-fb.png?v=2" alt="Mã QR kênh Facebook" loading="lazy"></span></a>
-      <a class="chr tt" href="https://www.tiktok.com/@ty.phng.php.lut.s" target="_blank" rel="noopener"><span class="ci">♪</span><span class="ct"><b>TikTok</b><small>Video pháp luật ngắn</small><i>Theo dõi →</i></span><span class="qr"><img src="img/qr-tt.png?v=2" alt="Mã QR kênh TikTok" loading="lazy"></span></a>
-      <a class="chr yt" href="https://www.youtube.com/@tayphuongphapluatso" target="_blank" rel="noopener"><span class="ci">▶</span><span class="ct"><b>YouTube</b><small>Video tuyên truyền pháp luật</small><i>Đăng ký kênh →</i></span><span class="qr"><img src="img/qr-yt.png?v=2" alt="Mã QR kênh YouTube" loading="lazy"></span></a>
-      <div class="chr soon"><span class="ci">+</span><span class="ct"><b>Kênh mới</b><small>Đang cập nhật, sắp ra mắt</small></span></div>
+  <section class="widget promo" id="kenh" aria-labelledby="kenhTitle">
+    <div class="pr-top">
+      <span class="pr-tag">Video pháp luật</span>
+      <h2 id="kenhTitle">KÊNH TÂY PHƯƠNG<br><em>PHÁP LUẬT SỐ</em></h2>
+      <p>Quét mã QR bằng điện thoại để xem video pháp luật ngắn, dễ hiểu</p>
     </div>
-    <p class="w-slogan">Hiểu đúng pháp luật – Làm đúng pháp luật<br>Gia đình hạnh phúc – Xã hội văn minh</p>
+    <div class="pr-qr">
+      <a class="pq fb" href="https://www.facebook.com/profile.php?id=61595588632275" target="_blank" rel="noopener"><img src="img/qr-fb.png?v=2" alt="Mã QR kênh Facebook" loading="lazy"><span>Facebook</span></a>
+      <a class="pq tt" href="https://www.tiktok.com/@ty.phng.php.lut.s" target="_blank" rel="noopener"><img src="img/qr-tt.png?v=2" alt="Mã QR kênh TikTok" loading="lazy"><span>TikTok</span></a>
+      <a class="pq yt" href="https://www.youtube.com/@tayphuongphapluatso" target="_blank" rel="noopener"><img src="img/qr-yt.png?v=2" alt="Mã QR kênh YouTube" loading="lazy"><span>YouTube</span></a>
+    </div>
+    <div class="pr-foot"><span class="pr-new">+ Kênh mới đang cập nhật</span><b>Hiểu đúng pháp luật – Làm đúng pháp luật</b></div>
   </section>
   <section class="widget" aria-labelledby="qlTitle">
     <div class="w-head"><h2 id="qlTitle">Tra cứu nhanh</h2></div>
