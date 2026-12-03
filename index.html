@@ -470,6 +470,34 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
 .pq.y3 span{background:#5B2CA6}
 .pq .soon{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#E53935;border-radius:999px;padding:3px 8px;box-shadow:0 4px 10px rgba(0,0,0,.25);transform:rotate(6deg)}
 .pr-new .n3d{color:#fff;font-size:inherit}
+
+/* ===== Tràn màn hình ===== */
+.wrap{max-width:none;padding-left:clamp(16px,2.4vw,40px);padding-right:clamp(16px,2.4vw,40px)}
+.lside{display:none}
+@media (min-width:1500px){
+ .layout{grid-template-columns:260px minmax(0,1fr) 310px}
+ .lside{display:flex;flex-direction:column;gap:18px;position:sticky;top:78px}
+}
+.lmenu nav{display:flex;flex-direction:column;padding:6px}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.lmenu a em{font-style:normal;font-size:12px;font-weight:700;color:#C2570C;background:#FFF1E6;border-radius:999px;padding:1px 8px}
+.lmenu a:hover{background:#F4F6FA}
+.lmenu a[aria-current="page"]{background:#0B1F3A;color:#fff}
+.lmenu a[aria-current="page"] em{background:#F47B20;color:#fff}
+.lnew ol{list-style:none;margin:0;padding:4px 0;counter-reset:n}
+.lnew li{counter-increment:n;border-bottom:1px dashed var(--line)}
+.lnew li:last-child{border-bottom:0}
+.lnew button{all:unset;cursor:pointer;display:grid;grid-template-columns:22px 1fr;column-gap:8px;padding:10px 14px;width:calc(100% - 28px)}
+.lnew button::before{content:counter(n);grid-row:1/3;width:22px;height:22px;border-radius:6px;background:#FFF1E6;color:#E8701A;font-size:12px;font-weight:800;display:grid;place-items:center}
+.lnew button b{font-size:13.5px;line-height:1.4;color:var(--ink)}
+.lnew button span{font-size:12px;color:var(--muted)}
+.lnew button:hover b{color:#E8701A}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px}
+.tags button{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#F7F9FC;color:var(--ink);border-radius:999px;padding:5px 10px}
+.tags button em{font-style:normal;color:#C2570C;font-weight:700}
+.tags button:hover,.tags button.on{background:#0B1F3A;color:#fff;border-color:#0B1F3A}
+.tags button.on em,.tags button:hover em{color:#F7B072}
+@media (min-width:1500px){.statband .shelf-grid{gap:18px}.hero-body{padding-left:clamp(16px,2.4vw,40px)}}
 </style>
 </head>
 <body>
@@ -518,7 +546,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
 
 <nav class="tabs" aria-label="Chuyên mục"><div class="wrap" id="tabs"></div></nav>
 
-<main><div class="wrap layout"><div class="content">
+<main><div class="wrap layout"><aside class="lside" id="lside" aria-label="Chuyên mục và văn bản mới"></aside><div class="content">
 <section class="searchband" aria-label="Lọc văn bản"><div>
   <div class="filterrow"><label for="field">Lĩnh vực</label><select id="field" form="searchForm"><option value="">Tất cả lĩnh vực</option></select></div>
   <div class="stats" id="stats"></div>
@@ -940,6 +968,26 @@ renderShelves();
 document.getElementById("q").addEventListener("input",renderView);
 document.getElementById("field").addEventListener("change",renderView);
 window.addEventListener("hashchange",renderView);
+function renderLside(){
+  const el=document.getElementById("lside"); if(!el) return;
+  const cur=(location.hash||"#muc-luc").slice(1);
+  const menu=[["muc-luc","Mục lục tổng hợp",TW.length+TP.length+SO.length+XA.length+CV.length],["trung-uong","Văn bản Trung ương",TW.length],["thanh-pho","Văn bản Thành phố",TP.length],["so-nganh","Văn bản Sở, ngành",SO.length],["xa","Kế hoạch, quyết định của xã",XA.length],["cong-van","Công văn chỉ đạo của xã",CV.length],["cong-tra-cuu","Cổng tra cứu chính thống",""],["huong-dan","Hướng dẫn tra cứu",""]];
+  const all=[...TP,...SO,...XA,...CV].filter(x=>x.tep).sort((a,b)=>dkey(b)-dkey(a)).slice(0,6);
+  const fc={};[...TW,...TP,...SO,...XA,...CV].forEach(x=>{if(x.linhvuc)fc[x.linhvuc]=(fc[x.linhvuc]||0)+1});
+  const top=Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const f=document.getElementById("field").value;
+  el.innerHTML=`<section class="widget lmenu"><div class="w-head"><h2>Chuyên mục văn bản</h2></div><nav>${menu.map(m=>`<a href="#${m[0]}"${m[0]===cur?' aria-current="page"':""}><span>${m[1]}</span>${m[2]!==""?`<em>${m[2]}</em>`:""}</a>`).join("")}</nav></section>
+  <section class="widget lnew"><div class="w-head"><h2>Văn bản mới cập nhật</h2></div><ol>${all.map(x=>`<li><button type="button" data-file="${x.tep}" data-code="${esc(x.so)}" data-title="${esc(x.ten)}"><b>${esc(x.ngan||shortTitle(x.ten))}</b><span>${esc(x.so)} · ${esc(x.ngay)}</span></button></li>`).join("")}</ol></section>
+  <section class="widget ltags"><div class="w-head"><h2>Lĩnh vực nổi bật</h2></div><div class="tags">${top.map(([k,n])=>`<button type="button" data-lv="${esc(k)}"${k===f?' class="on"':""}>${esc(k)} <em>${n}</em></button>`).join("")}</div></section>`;
+}
+document.getElementById("lside").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-file]");if(b){openReader(b.dataset.file,b.dataset.code,b.dataset.title);return;}
+  const t=e.target.closest("button[data-lv]");if(t){const sel=document.getElementById("field");sel.value=sel.value===t.dataset.lv?"":t.dataset.lv;if(["muc-luc","cong-tra-cuu","huong-dan"].includes((location.hash||"#muc-luc").slice(1)))location.hash="#xa";renderView();renderLside();document.querySelector(".content").scrollIntoView({behavior:"smooth"});}
+});
+window.addEventListener("hashchange",renderLside);
+document.getElementById("field").addEventListener("change",renderLside);
+renderLside();
+
 /* ===== Trình đọc PDF ngay trong trang ===== */
 let pdfDoc=null,scale=1.3,renderToken=0;
 const reader=document.getElementById("reader"),pagesEl=document.getElementById("readerPages");
