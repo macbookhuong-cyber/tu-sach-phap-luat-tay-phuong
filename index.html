@@ -442,6 +442,9 @@ a.chr:hover .qr{transform:scale(1.9) translateX(-10px);box-shadow:0 10px 26px rg
 
 @media (max-width:760px){.statband .shelf:last-child{grid-column:1/-1}}
 @media (min-width:761px) and (max-width:1180px){.statband .shelf-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.statband .sd{display:none}.statband .shelf{grid-template-columns:1fr;padding:12px}.statband .si{grid-row:auto}.statband .shelf b{grid-column:1}}
+
+nav.tabs .wrap{scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
@@ -952,7 +955,7 @@ document.getElementById("view").addEventListener("click",e=>{const b=e.target.cl
   const m=e.target.closest("button[data-more]");if(m){const id=m.dataset.more;TOCN[id]=(TOCN[id]||PAGE)+PAGE;const y=scrollY;renderView();scrollTo(0,y);return;}
   const l=e.target.closest("button[data-lmore]");if(l){const id=l.dataset.lmore;LIM[id]=(LIM[id]||PAGE)+PAGE;const y=scrollY;renderView();scrollTo(0,y);}});
 fillFields();renderStats();renderView();
-if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 </script>
 <script>
 /* Thống kê lượt truy cập (GoatCounter, không dùng cookie). Chỉ chạy trên trang chính thức. */
