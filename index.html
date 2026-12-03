@@ -369,6 +369,79 @@ footer a{color:#F7B072}
 .toc-end{font-size:13px;color:var(--muted)}
 .list-foot{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:18px 0 4px;color:var(--muted);font-size:14px}
 .more-btn{padding:11px 22px;font-size:14.5px}
+
+/* ===== Bố cục chuyên nghiệp ===== */
+.wrap{max-width:1280px}
+.hero{min-height:560px}
+.hero-foot{padding-bottom:70px;align-items:flex-start;padding-top:12px}
+.statband{position:relative;z-index:3;margin-top:-58px}
+.statband .shelf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.statband .shelf{display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:2px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 14px 34px rgba(11,31,58,.14);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.statband .si{grid-row:1/3;width:44px;height:44px;border-radius:12px;background:#FFF1E6;color:#E8701A;display:grid;place-items:center}
+.statband .si svg{width:24px;height:24px}
+.statband .sn{font-size:26px;font-weight:800;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.statband .shelf b{font-family:var(--font-body);font-size:14.5px;font-weight:700;line-height:1.3;grid-column:2}
+.statband .sd{grid-column:1/3;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.statband .shelf:hover{border-color:#F47B20;transform:translateY(-3px)}
+nav.tabs{margin-top:26px}
+main{padding-top:24px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.content{min-width:0}
+.searchband{padding:0 0 14px}
+.side{display:flex;flex-direction:column;gap:18px;position:sticky;top:78px}
+.widget{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(11,31,58,.06)}
+.w-head{padding:14px 16px 10px 18px;border-bottom:1px solid var(--line);position:relative}
+.w-head::before{content:"";position:absolute;left:0;top:14px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:#F47B20}
+.w-head h2{margin:0;font-size:16px;font-weight:800;color:var(--navy)}
+.w-head p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.w-ch{display:flex;flex-direction:column}
+.chr{display:grid;grid-template-columns:36px 1fr 60px;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px dashed var(--line);text-decoration:none;color:var(--ink);transition:background .15s}
+a.chr:hover{background:#F7F9FC}
+.chr .ci{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}
+.chr.fb .ci{background:#1877F2}.chr.tt .ci{background:#111}.chr.yt .ci{background:#CC0000;font-size:13px}.chr.soon .ci{background:#13294B}
+.chr .ct b{display:block;font-size:14.5px}
+.chr .ct small{display:block;font-size:12px;color:var(--muted)}
+.chr .ct i{display:block;font-style:normal;font-size:12px;font-weight:700;margin-top:2px}
+.chr.fb i{color:#1877F2}.chr.tt i{color:#111}.chr.yt i{color:#CC0000}
+.chr .qr{width:60px;height:60px;padding:3px;border-radius:10px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(11,31,58,.08);transition:transform .2s,box-shadow .2s}
+.chr .qr img{width:100%;height:100%;display:block;border-radius:6px}
+a.chr:hover .qr{transform:scale(1.9) translateX(-10px);box-shadow:0 10px 26px rgba(11,31,58,.25);position:relative;z-index:5}
+.chr.soon{grid-template-columns:36px 1fr;opacity:.8}
+.w-slogan{margin:0;padding:12px 16px;text-align:center;font-size:12.5px;font-weight:700;color:#C2570C;background:#FFF6EE;line-height:1.5}
+.w-links{list-style:none;margin:0;padding:6px 0}
+.w-links li a{display:block;padding:8px 16px 8px 30px;position:relative;font-size:13.5px;color:var(--ink);text-decoration:none}
+.w-links li a::before{content:"›";position:absolute;left:16px;color:#F47B20;font-weight:800}
+.w-links li a:hover{color:#E8701A;background:#F7F9FC}
+.w-more{display:block;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:#1E4E8C;text-decoration:none}
+.hotline{padding:16px 18px;background:linear-gradient(135deg,#0B1F3A,#1E3A6E);color:#D6E0F0;border:0}
+.hotline small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#F7B072}
+.hotline b{display:block;font-size:30px;font-weight:800;color:#fff;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.hotline span{font-size:12.5px;line-height:1.5}
+.features{margin-top:44px;margin-bottom:40px}
+.feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.features .feature{box-shadow:0 8px 24px rgba(11,31,58,.08)}
+.toc-grid.three{gap:14px}
+@media (max-width:1180px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}.statband .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.statband{margin-top:-40px}.statband .shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.statband .shelf{padding:12px}.statband .sd{display:none}.feat-grid{grid-template-columns:1fr}.hero-foot{padding-bottom:56px}a.chr:hover .qr{transform:none}}
+
+
+.features{display:block}
+.wrap{max-width:1320px}
+.layout{grid-template-columns:minmax(0,1fr) 290px;gap:24px}
+.hero{min-height:640px}
+.hero-body{padding-bottom:150px}
+.toc-grid.three .toc-list li{grid-template-columns:22px 1fr auto;gap:8px;padding:10px 12px}
+.toc-grid.three .toc-list button,.toc-grid.three .toc-list a.go{padding:4px 8px;font-size:12px}
+.toc-grid.three .toc-head{padding:12px 14px;font-size:14.5px}
+.toc-foot{padding:10px 12px}
+.toc-more{padding:8px 12px;font-size:13px}
+@media (max-width:760px){.hero{min-height:0}.hero-body{padding-bottom:18px}}
+
+@media (max-width:1180px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}}
+@media (max-width:760px){.hero-foot{position:static;padding:10px 16px 60px}.hero-clock{margin:0 16px 14px}.statband{margin-top:-46px}}
+
+@media (max-width:760px){.statband .shelf:last-child{grid-column:1/-1}}
+@media (min-width:761px) and (max-width:1180px){.statband .shelf-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.statband .sd{display:none}.statband .shelf{grid-template-columns:1fr;padding:12px}.statband .si{grid-row:auto}.statband .shelf b{grid-column:1}}
 </style>
 </head>
 <body>
@@ -407,36 +480,61 @@ footer a{color:#F7B072}
   <div class="hero-foot"><span>Cập nhật ngày 30/11/2026 · Phòng Nội vụ - Tư pháp quản lý</span><span>Ảnh: Chùa Tây Phương – Trang TTĐT xã Tây Phương</span></div>
 </header>
 
-<section class="features wrap" aria-label="Quê hương Tây Phương">
-  <article class="feature"><img src="img/chua.jpg" alt="Thềm đá ong và nếp nhà cổ trong khuôn viên chùa Tây Phương"><div><small>DI SẢN QUÊ HƯƠNG</small><h3>Chùa Tây Phương – Di tích quốc gia đặc biệt</h3><p>Thềm đá ong, mái ngói cổ và những nếp nhà gỗ lâu đời trên đồi Câu Lậu.</p><em>Ảnh: Hungda, Wikimedia Commons, CC0</em></div></article>
-  <article class="feature"><img src="img/chelam.jpg" alt="Bánh chè lam vừng xếp tháp trên đĩa sứ men lam"><div><small>ĐẶC SẢN XÃ TÂY PHƯƠNG</small><h3>Chè lam Thạch Xá</h3><p>Thức quà làm từ bột nếp, mật mía, gừng và lạc – món quà quê gắn với chùa Tây Phương.</p></div></article>
-</section>
 
-<section class="shelves wrap" aria-labelledby="shelfTitle">
-  <div class="shelf-head"><h2 id="shelfTitle">NGĂN SÁCH PHÁP LUẬT</h2><span></span></div>
+
+
+
+<section class="statband wrap" aria-label="Ngăn sách pháp luật">
   <div class="shelf-grid" id="shelfGrid"></div>
 </section>
 
-<section class="channels wrap" id="kenh" aria-labelledby="kenhTitle">
-  <div class="shelf-head"><h2 id="kenhTitle">KÊNH TÂY PHƯƠNG – PHÁP LUẬT SỐ</h2><span></span></div>
-  <p class="ch-lead">Video pháp luật ngắn, dễ hiểu của Phòng Nội vụ - Tư pháp. Bấm vào kênh hoặc quét mã bằng điện thoại để theo dõi.</p>
-  <div class="ch-grid">
-    <a class="ch fb" href="https://www.facebook.com/profile.php?id=61595588632275" target="_blank" rel="noopener"><div class="ch-top"><b>Facebook</b><span>Video, bản tin pháp luật</span></div><img src="img/qr-fb.png?v=2" alt="Mã QR kênh Facebook Tây Phương – Pháp luật số" loading="lazy"><i>Theo dõi trên Facebook</i></a>
-    <a class="ch tt" href="https://www.tiktok.com/@ty.phng.php.lut.s" target="_blank" rel="noopener"><div class="ch-top"><b>TikTok</b><span>Video pháp luật ngắn</span></div><img src="img/qr-tt.png?v=2" alt="Mã QR kênh TikTok Tây Phương – Pháp luật số" loading="lazy"><i>Theo dõi trên TikTok</i></a>
-    <a class="ch yt" href="https://www.youtube.com/@tayphuongphapluatso" target="_blank" rel="noopener"><div class="ch-top"><b>YouTube</b><span>Video tuyên truyền pháp luật</span></div><img src="img/qr-yt.png?v=2" alt="Mã QR kênh YouTube Tây Phương – Pháp luật số" loading="lazy"><i>Đăng ký kênh YouTube</i></a>
-    <div class="ch soon"><div class="ch-top"><b>Kênh mới</b><span>Đang cập nhật</span></div><div class="ch-ph">Sắp ra mắt</div><i>Chờ bổ sung</i></div>
-  </div>
-  <p class="ch-slogan">Hiểu đúng pháp luật – Làm đúng pháp luật – Gia đình hạnh phúc – Xã hội văn minh</p>
-</section>
+<nav class="tabs" aria-label="Chuyên mục"><div class="wrap" id="tabs"></div></nav>
 
-<section class="searchband" aria-label="Lọc văn bản"><div class="wrap">
+<main><div class="wrap layout"><div class="content">
+<section class="searchband" aria-label="Lọc văn bản"><div>
   <div class="filterrow"><label for="field">Lĩnh vực</label><select id="field" form="searchForm"><option value="">Tất cả lĩnh vực</option></select></div>
   <div class="stats" id="stats"></div>
 </div></section>
+<div id="view"></div></div>
+<aside class="side" aria-label="Thông tin bổ trợ">
+  <section class="widget" id="kenh" aria-labelledby="kenhTitle">
+    <div class="w-head"><h2 id="kenhTitle">Kênh Tây Phương – Pháp luật số</h2><p>Video pháp luật ngắn, dễ hiểu. Bấm vào kênh hoặc quét mã QR để theo dõi.</p></div>
+    <div class="w-ch">
+      <a class="chr fb" href="https://www.facebook.com/profile.php?id=61595588632275" target="_blank" rel="noopener"><span class="ci">f</span><span class="ct"><b>Facebook</b><small>Video, bản tin pháp luật</small><i>Theo dõi →</i></span><span class="qr"><img src="img/qr-fb.png?v=2" alt="Mã QR kênh Facebook" loading="lazy"></span></a>
+      <a class="chr tt" href="https://www.tiktok.com/@ty.phng.php.lut.s" target="_blank" rel="noopener"><span class="ci">♪</span><span class="ct"><b>TikTok</b><small>Video pháp luật ngắn</small><i>Theo dõi →</i></span><span class="qr"><img src="img/qr-tt.png?v=2" alt="Mã QR kênh TikTok" loading="lazy"></span></a>
+      <a class="chr yt" href="https://www.youtube.com/@tayphuongphapluatso" target="_blank" rel="noopener"><span class="ci">▶</span><span class="ct"><b>YouTube</b><small>Video tuyên truyền pháp luật</small><i>Đăng ký kênh →</i></span><span class="qr"><img src="img/qr-yt.png?v=2" alt="Mã QR kênh YouTube" loading="lazy"></span></a>
+      <div class="chr soon"><span class="ci">+</span><span class="ct"><b>Kênh mới</b><small>Đang cập nhật, sắp ra mắt</small></span></div>
+    </div>
+    <p class="w-slogan">Hiểu đúng pháp luật – Làm đúng pháp luật<br>Gia đình hạnh phúc – Xã hội văn minh</p>
+  </section>
+  <section class="widget" aria-labelledby="qlTitle">
+    <div class="w-head"><h2 id="qlTitle">Tra cứu nhanh</h2></div>
+    <ul class="w-links">
+      <li><a href="https://vbpl.vn" target="_blank" rel="noopener">Cơ sở dữ liệu quốc gia về văn bản pháp luật</a></li>
+      <li><a href="https://congbao.chinhphu.vn" target="_blank" rel="noopener">Công báo Chính phủ</a></li>
+      <li><a href="https://congbao.hanoi.gov.vn" target="_blank" rel="noopener">Công báo thành phố Hà Nội</a></li>
+      <li><a href="https://phapluat.gov.vn" target="_blank" rel="noopener">Cổng Pháp luật quốc gia</a></li>
+      <li><a href="https://dichvucong.gov.vn" target="_blank" rel="noopener">Cổng Dịch vụ công quốc gia</a></li>
+      <li><a href="https://tayphuong.hanoi.gov.vn" target="_blank" rel="noopener">Trang thông tin điện tử xã Tây Phương</a></li>
+    </ul>
+    <a class="w-more" href="#cong-tra-cuu">Tất cả cổng tra cứu →</a>
+  </section>
+  <section class="widget hotline" aria-label="Trợ giúp pháp lý">
+    <small>Trợ giúp pháp lý miễn phí</small>
+    <b>1900 6275</b>
+    <span>Tổng đài Cổng Pháp luật quốc gia. Hướng dẫn về hộ tịch, chứng thực, hòa giải ở cơ sở: Phòng Nội vụ - Tư pháp, UBND xã Tây Phương.</span>
+  </section>
+</aside>
+</div></main>
 
-<nav class="tabs" aria-label="Chuyên mục"><div class="wrap" id="tabs"></div></nav>
+<section class="features wrap" aria-label="Quê hương Tây Phương">
+  <div class="shelf-head"><h2>QUÊ HƯƠNG TÂY PHƯƠNG</h2><span></span></div>
+  <div class="feat-grid">
+  <article class="feature"><img src="img/chua.jpg" alt="Thềm đá ong và nếp nhà cổ trong khuôn viên chùa Tây Phương"><div><small>DI SẢN QUÊ HƯƠNG</small><h3>Chùa Tây Phương – Di tích quốc gia đặc biệt</h3><p>Thềm đá ong, mái ngói cổ và những nếp nhà gỗ lâu đời trên đồi Câu Lậu.</p><em>Ảnh: Hungda, Wikimedia Commons, CC0</em></div></article>
+  <article class="feature"><img src="img/chelam.jpg" alt="Bánh chè lam vừng xếp tháp trên đĩa sứ men lam"><div><small>ĐẶC SẢN XÃ TÂY PHƯƠNG</small><h3>Chè lam Thạch Xá</h3><p>Thức quà làm từ bột nếp, mật mía, gừng và lạc – món quà quê gắn với chùa Tây Phương.</p></div></article>
+  </div>
+</section>
 
-<main><div class="wrap" id="view"></div></main>
 
 <footer><div class="wrap">
   <div><b>Lưu ý khi sử dụng.</b> Tệp văn bản của Thành phố, Sở, ngành và xã đăng tại đây là bản điện tử có chữ ký, đóng dấu của cơ quan ban hành. Tình trạng hiệu lực của văn bản Trung ương được rà soát đến ngày 14/11/2026; trước khi áp dụng, đề nghị đối chiếu tại Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn) hoặc Cổng Pháp luật quốc gia (phapluat.gov.vn).</div>
@@ -803,7 +901,8 @@ function renderShelves(){
    ["so-nganh","Văn bản Sở, ngành","Hướng dẫn của các Sở, ngành Thành phố",SO.length],
    ["xa","Kế hoạch, quyết định của xã","Văn bản có chữ ký, đóng dấu của UBND xã",XA.length],
    ["cong-van","Công văn chỉ đạo của xã","Chỉ đạo, tuyên truyền năm 2026",CV.length]];
-  document.getElementById("shelfGrid").innerHTML=S.map(([id,t,d,n])=>`<a class="shelf" href="#${id}"><b>${t}</b><span>${d}</span><i>${n} văn bản</i></a>`).join("");
+  const IC={"trung-uong":"M4 20h16M6 20V9m4 11V9m4 11V9m4 11V9M3 9l9-5 9 5","thanh-pho":"M4 21V8l6-3v16M10 21h10V11l-4-2M7 10v.01M7 13v.01M7 16v.01M14 14h2M14 17h2","so-nganh":"M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6","xa":"M7 3h8l4 4v14H7zM10 12h6M10 16h6","cong-van":"M4 6h16v12H4zM4 7l8 6 8-6"};
+  document.getElementById("shelfGrid").innerHTML=S.map(([id,t,d,n])=>`<a class="shelf" href="#${id}"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[id]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sn">${n}</span><b>${t}</b><span class="sd">${d}</span></a>`).join("");
 }
 renderShelves();
 document.getElementById("q").addEventListener("input",renderView);
