@@ -355,6 +355,20 @@ footer a{color:#F7B072}
 .hc-t b{font-weight:800}
 .hc-d{color:#D6E0F0;padding-left:10px;border-left:1px solid rgba(255,255,255,.25)}
 @media (max-width:760px){.hero-clock{position:relative;right:auto;top:auto;margin:0 16px 70px;font-size:12.5px;padding:7px 12px}.hero-body{padding:16px 16px 18px}}
+.toc-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+@media (max-width:1024px){.toc-grid.three{grid-template-columns:1fr}}
+.toc-head{align-items:flex-start}
+.toc-head small{display:block;font-weight:500;font-size:12.5px;opacity:.85;margin-top:2px}
+.toc-grid.three .toc-list li{grid-template-columns:26px 1fr auto;padding:10px 14px}
+.toc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);background:#F7F9FC;margin-top:auto}
+.toc-more,.more-btn{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:0;border-radius:10px;background:#F47B20;color:#fff;padding:9px 14px;box-shadow:0 6px 14px rgba(244,123,32,.25)}
+.toc-more em{font-style:normal;font-weight:500;opacity:.9}
+.toc-more:hover,.more-btn:hover{filter:brightness(1.07)}
+.toc-foot a{font-weight:700;font-size:13.5px;color:#1E4E8C;text-decoration:none}
+.toc-foot a:hover{text-decoration:underline}
+.toc-end{font-size:13px;color:var(--muted)}
+.list-foot{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:18px 0 4px;color:var(--muted);font-size:14px}
+.more-btn{padding:11px 22px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -723,6 +737,13 @@ function monthGroups(list,kind){
   return `<p class="order-note">Văn bản xếp theo ngày ban hành, văn bản mới nhất ở trên cùng; văn bản ban hành trước xếp tiếp theo bên dưới.</p>`+
    g.map(o=>`<div class="month-head"><span>${o.m}</span><em>${o.items.length} văn bản</em></div><div class="vlist">${o.items.map(x=>card(x,kind)).join("")}</div>`).join("");
 }
+const PAGE=10; let TOCN={}; let LIM={};
+function listPaged(list,kind,cur){
+  const n=LIM[cur]||PAGE, shown=list.slice(0,n), rest=list.length-shown.length;
+  const body=(cur==="xa"||cur==="cong-van")?monthGroups(shown,kind):`<div class="vlist">${shown.map(x=>card(x,kind)).join("")}</div>`;
+  const foot=`<div class="list-foot"><span>Đang hiển thị ${shown.length}/${list.length} văn bản</span>${rest>0?`<button type="button" class="more-btn" data-lmore="${cur}">Xem tiếp ${Math.min(PAGE,rest)} văn bản</button>`:""}</div>`;
+  return body+foot;
+}
 function renderView(){
   const cur=current();renderTabs();
   const v=document.getElementById("view");
@@ -733,22 +754,23 @@ function renderView(){
     return;
   }
   if(cur==="muc-luc"){
+    const byDate=(a,b)=>dkey(b)-dkey(a);
     const groups=[
-     {k:"tw",tab:"trung-uong",ten:"Văn bản Trung ương",list:TW},
-     {k:"tp",tab:"thanh-pho",ten:"Văn bản Thành phố",list:TP},
-     {k:"so",tab:"so-nganh",ten:"Văn bản Sở, ngành",list:SO},
-     {k:"xa",tab:"xa",ten:"Kế hoạch, quyết định của xã Tây Phương",list:XA},
-     {k:"xa",tab:"cong-van",ten:"Công văn chỉ đạo của xã",list:CV}];
+     {k:"tw",id:"tw",tab:"trung-uong",ten:"Văn bản Trung ương",sub:"Hiến pháp, luật, nghị định, thông tư",list:TW},
+     {k:"tp",id:"tp",tab:"thanh-pho",ten:"Văn bản Thành phố Hà Nội",sub:"HĐND, UBND Thành phố và các Sở, ngành",list:[...TP,...SO].sort(byDate)},
+     {k:"xa",id:"xa",tab:"xa",ten:"Văn bản xã Tây Phương",sub:"Kế hoạch, quyết định, công văn chỉ đạo",list:[...XA,...CV].sort(byDate)}];
     const total=groups.reduce((a,g)=>a+g.list.length,0);
     const item=x=>{
       const short=x.ngan||shortTitle(x.ten);
       const act=x.tep?`<button type="button" data-file="${x.tep}" data-code="${esc(x.so)}" data-title="${esc(x.ten)}">Đọc</button>`
         :`<a class="go" href="${x.link||searchUrl(x.tra||x.so)}" target="_blank" rel="noopener">Tra cứu</a>`;
-      return `<li><div class="t"><b>${esc(short)}${isNew(x)&&!x.coquan?` <i class="newtag">Mới</i>`:""}</b><span>${esc(x.so)} · ${esc(x.ngay)}</span></div>${act}</li>`;};
+      return `<li><div class="t"><b>${esc(short)}${isNew(x)?` <i class="newtag">Mới</i>`:""}</b><span>${esc(x.so)} · ${esc(x.ngay)}</span></div>${act}</li>`;};
     v.innerHTML=`<div class="toc-banner"><small>Ủy ban nhân dân xã Tây Phương</small><h2>Mục lục Tủ sách pháp luật</h2>
-      <p>${total} văn bản xếp theo cấp ban hành: Trung ương, Thành phố, Sở, ngành và xã; trong mỗi nhóm, văn bản mới nhất ở trên cùng. Bấm “Đọc” để mở toàn văn, bấm “Tra cứu” để mở nguồn chính thống.</p>
-      <div class="toc-count">${groups.map(g=>`<a href="#${g.tab}">${g.ten}: ${g.list.length}</a>`).join("")}</div></div>
-      <div class="toc-grid">${groups.map(g=>{const l=filterList(g.list);return `<section class="toc-panel"><div class="toc-head ${g.k}">${g.ten}<span>${l.length}</span></div><ol class="toc-list">${l.map(item).join("")}<li class="pending">Đang cập nhật, tiếp tục bổ sung văn bản mới</li></ol></section>`}).join("")}</div>`;
+      <p>${total} văn bản xếp theo 3 cấp ban hành: Trung ương, Thành phố và xã; trong mỗi cấp, văn bản mới nhất ở trên cùng. Bấm “Đọc” để mở toàn văn, bấm “Xem tiếp” để xem thêm văn bản.</p>
+      <div class="toc-count">${[["trung-uong","Trung ương",TW.length],["thanh-pho","Thành phố",TP.length],["so-nganh","Sở, ngành",SO.length],["xa","Kế hoạch, quyết định của xã",XA.length],["cong-van","Công văn của xã",CV.length]].map(t=>`<a href="#${t[0]}">${t[1]}: ${t[2]}</a>`).join("")}</div></div>
+      <div class="toc-grid three">${groups.map(g=>{const l=filterList(g.list);const n=TOCN[g.id]||PAGE;const shown=l.slice(0,n);const rest=l.length-shown.length;
+        return `<section class="toc-panel"><div class="toc-head ${g.k}"><div>${g.ten}<small>${g.sub}</small></div><span>${l.length}</span></div><ol class="toc-list">${shown.map(item).join("")}</ol>
+        <div class="toc-foot">${rest>0?`<button type="button" class="toc-more" data-more="${g.id}">Xem tiếp ${Math.min(PAGE,rest)} văn bản <em>(còn ${rest})</em></button>`:`<span class="toc-end">Đã hiển thị đủ ${l.length} văn bản</span>`}<a href="#${g.tab}">Xem tất cả →</a></div></section>`}).join("")}</div>`;
     return;
   }
   if(cur==="huong-dan"){
@@ -769,10 +791,10 @@ function renderView(){
   if(cur==="trung-uong") note=`<div class="note"><b>Tình trạng hiệu lực rà soát đến 14/11/2026.</b> Một số luật mới do Quốc hội khóa XVI thông qua năm 2026 chưa có hiệu lực; trong thời gian đó vẫn áp dụng luật hiện hành.</div>`;
   if(cur==="thanh-pho") note=`<div class="note"><b>Tra cứu đầy đủ văn bản của Thành phố</b> tại <a href="https://congbao.hanoi.gov.vn" target="_blank" rel="noopener">Công báo thành phố Hà Nội</a> và <a href="https://hanoi.gov.vn" target="_blank" rel="noopener">Cổng thông tin điện tử Hà Nội</a>.</div>`;
   v.innerHTML=`<div class="section-head"><div><h2>${h}</h2><p>${p}</p></div></div>${note}`+
-   (list.length?(ROWNO=0,(cur==="xa"||cur==="cong-van")?monthGroups(list,kind):`<div class="vlist">${list.map(x=>card(x,kind)).join("")}</div>`):`<div class="empty">Không tìm thấy văn bản phù hợp. Thử từ khóa khác hoặc chọn “Tất cả lĩnh vực”.</div>`);
+   (list.length?(ROWNO=0,listPaged(list,kind,cur)):`<div class="empty">Không tìm thấy văn bản phù hợp. Thử từ khóa khác hoặc chọn “Tất cả lĩnh vực”.</div>`);
 }
 
-document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();TOCN={};LIM={};
   const c=current();if(c==="cong-tra-cuu"||c==="huong-dan")location.hash="muc-luc";else renderView();
   document.querySelector("nav.tabs").scrollIntoView({behavior:"smooth"});});
 function renderShelves(){
@@ -827,7 +849,9 @@ document.getElementById("readerClose").addEventListener("click",closeReader);
 document.getElementById("zoomIn").addEventListener("click",()=>{if(pdfDoc){scale=Math.min(scale+0.3,3);renderPages()}});
 document.getElementById("zoomOut").addEventListener("click",()=>{if(pdfDoc){scale=Math.max(scale-0.3,0.6);renderPages()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!reader.classList.contains("hidden"))closeReader()});
-document.getElementById("view").addEventListener("click",e=>{const b=e.target.closest("button[data-file]");if(b)openReader(b.dataset.file,b.dataset.code,b.dataset.title)});
+document.getElementById("view").addEventListener("click",e=>{const b=e.target.closest("button[data-file]");if(b){openReader(b.dataset.file,b.dataset.code,b.dataset.title);return;}
+  const m=e.target.closest("button[data-more]");if(m){const id=m.dataset.more;TOCN[id]=(TOCN[id]||PAGE)+PAGE;const y=scrollY;renderView();scrollTo(0,y);return;}
+  const l=e.target.closest("button[data-lmore]");if(l){const id=l.dataset.lmore;LIM[id]=(LIM[id]||PAGE)+PAGE;const y=scrollY;renderView();scrollTo(0,y);}});
 fillFields();renderStats();renderView();
 if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
